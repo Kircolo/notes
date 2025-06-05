@@ -1,42 +1,159 @@
-/* styles.css */
-
+/* ─── Base Reset & Body ───────────────────────────────────────────────────────── */
 body {
   margin: 0;
   padding: 2rem;
-  background: #f2ede8; /* a warm, light background */
+  background: #f2ede8; /* warm, light background */
   font-family: sans-serif;
 }
 
+/* ─── SETTINGS PANEL ──────────────────────────────────────────────────────────── */
+#settings-panel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  background: #fffdf5; /* very light cream for panel background */
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Labels and selects in the panel */
+#settings-panel label {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+#settings-panel select {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* ─── Add Note Button ─────────────────────────────────────────────────────────── */
+#add-note-btn {
+  background: #f6d8b6;      /* soft pastel peach */
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+#add-note-btn:hover {
+  background: #f0b287;
+}
+
+/* ─── Note Container & Template ───────────────────────────────────────────────── */
+#note-container {
+  position: relative; /* children .sticky-note use absolute pos */
+}
+
+/* Hide the template by default */
+#note-template {
+  display: none;
+}
+
+/* ─── Base Styles for Each Sticky Note ───────────────────────────────────────── */
 .sticky-note {
-  position: absolute;      /* so we can move it later */
-  top: 50px;
-  left: 50px;
+  position: absolute;
   width: 240px;
   height: 240px;
-  background: #fff8dc;     /* a soft pastel yellow */
   border-radius: 12px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  /* A default color, which will be overridden by color-* classes */
+  background: #fff8dc; /* fallback pastel yellow */
 }
 
-/* Drag handle at top */
+/* Drag handle */
 .note-handle {
-  background: rgba(0,0,0,0.05);
+  background: rgba(0, 0, 0, 0.05);
   padding: 0.5rem;
-  cursor: move;            /* indicates draggable */
+  cursor: move;
   text-align: center;
 }
 
-/* Writable area fills the rest */
+/* Content area */
 .note-content {
-  flex: 1;                 /* grow to fill container */
+  flex: 1;
   border: none;
   padding: 0.8rem;
-  resize: none;            /* disable resizing for now */
+  resize: none;
   font-size: 1rem;
   font-family: inherit;
   background: transparent;
   outline: none;
+}
+
+/* ─── NOTE COLOR CLASSES ──────────────────────────────────────────────────────── */
+/* We’ll toggle these on the .sticky-note element */
+.color-yellow {
+  background: #fff8dc; /* pastel yellow */
+}
+
+.color-pink {
+  background: #ffe4e1; /* light pink */
+}
+
+.color-green {
+  background: #e0ffe0; /* pale green */
+}
+
+.color-blue {
+  background: #e0f0ff; /* pale blue */
+}
+
+/* ─── WRITING MODE CLASSES ───────────────────────────────────────────────────── */
+/* We’ll toggle these on the .note-content element */
+.note-content.casual {
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.note-content.detailed {
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.4;
+  /* In detailed mode, you might want to allow typing bullet characters, checkboxes, etc.
+     For now, left‐alignment and a normal font size give a “structured” feel. */
+}
+
+/* ─── TOOL CLASSES ────────────────────────────────────────────────────────────── */
+/* These also go on .note-content */
+.note-content.tool-pencil {
+  color: #555;           /* a softer gray “pencil” look */
+  font-style: italic;    /* a bit casual */
+}
+
+.note-content.tool-pen {
+  color: #000;           /* classic black pen */
+  font-style: normal;
+}
+
+.note-content.tool-highlighter {
+  /* A slight yellow highlight behind text */
+  background-color: rgba(255, 255, 0, 0.2);
+}
+
+.note-content.tool-marker {
+  color: #111;
+  font-weight: bold;     /* marker feels bolder */
+}
+
+/* ─── UTILITY: Remove default textarea scrollbars when not needed ────────────── */
+.note-content::-webkit-scrollbar {
+  width: 6px;
+}
+.note-content::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
 }

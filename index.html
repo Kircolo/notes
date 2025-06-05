@@ -3,19 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Cozy Sticky Note</title>
+  <title>Cozy Sticky Notes</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Sticky Note Container -->
-  <div class="sticky-note">
-    <!-- Header / Drag Handle -->
+  <!-- ─── SETTINGS PANEL ───────────────────────────────────────────────────────── -->
+  <div id="settings-panel">
+    <!-- Writing Mode Toggle -->
+    <label for="mode-select">Writing Mode:</label>
+    <select id="mode-select">
+      <option value="casual" selected>Casual</option>
+      <option value="detailed">Detailed</option>
+    </select>
+
+    <!-- Tool Selector -->
+    <label for="tool-select">Tool:</label>
+    <select id="tool-select">
+      <option value="pencil" selected>Pencil</option>
+      <option value="pen">Pen</option>
+      <option value="highlighter">Highlighter</option>
+      <option value="marker">Marker</option>
+    </select>
+
+    <!-- Color Picker (using a <select> of presets) -->
+    <label for="color-select">Note Color:</label>
+    <select id="color-select">
+      <option value="yellow" selected>Yellow</option>
+      <option value="pink">Pink</option>
+      <option value="green">Green</option>
+      <option value="blue">Blue</option>
+    </select>
+  </div>
+  <!-- ──────────────────────────────────────────────────────────────────────────── -->
+
+  <!-- “Add Note” button (unchanged) -->
+  <button id="add-note-btn">+ Add Note</button>
+
+  <!-- Hidden template (unchanged except for removing inline styles) -->
+  <div id="note-template" class="sticky-note">
     <div class="note-handle">📝</div>
-    <!-- Content Area -->
     <textarea class="note-content" placeholder="Write something…"></textarea>
   </div>
 
-<script src="script.js"></script>
+  <!-- Container for all notes -->
+  <div id="note-container"></div>
 
+  <script src="script.js"></script>
 </body>
 </html>
