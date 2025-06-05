@@ -1,0 +1,42 @@
+/* styles.css */
+
+body {
+  margin: 0;
+  padding: 2rem;
+  background: #f2ede8; /* a warm, light background */
+  font-family: sans-serif;
+}
+
+.sticky-note {
+  position: absolute;      /* so we can move it later */
+  top: 50px;
+  left: 50px;
+  width: 240px;
+  height: 240px;
+  background: #fff8dc;     /* a soft pastel yellow */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Drag handle at top */
+.note-handle {
+  background: rgba(0,0,0,0.05);
+  padding: 0.5rem;
+  cursor: move;            /* indicates draggable */
+  text-align: center;
+}
+
+/* Writable area fills the rest */
+.note-content {
+  flex: 1;                 /* grow to fill container */
+  border: none;
+  padding: 0.8rem;
+  resize: none;            /* disable resizing for now */
+  font-size: 1rem;
+  font-family: inherit;
+  background: transparent;
+  outline: none;
+}
