@@ -18,7 +18,6 @@ body {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
-/* Labels and selects in the panel */
 #settings-panel label {
   font-size: 0.9rem;
   color: #333;
@@ -51,10 +50,10 @@ body {
 
 /* ─── Note Container & Template ───────────────────────────────────────────────── */
 #note-container {
-  position: relative; /* children .sticky-note use absolute pos */
+  position: relative; /* children .sticky-note use absolute positioning */
 }
 
-/* Hide the template by default */
+/* Hide the template in CSS; we’ll clone it at runtime */
 #note-template {
   display: none;
 }
@@ -69,11 +68,10 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  /* A default color, which will be overridden by color-* classes */
   background: #fff8dc; /* fallback pastel yellow */
 }
 
-/* Drag handle */
+/* Drag handle (the little banner at the top) */
 .note-handle {
   background: rgba(0, 0, 0, 0.05);
   padding: 0.5rem;
@@ -81,20 +79,35 @@ body {
   text-align: center;
 }
 
-/* Content area */
+/* ─── CONTENT AREA as a contenteditable <div> ────────────────────────────────── */
 .note-content {
   flex: 1;
-  border: none;
   padding: 0.8rem;
-  resize: none;
   font-size: 1rem;
   font-family: inherit;
-  background: transparent;
   outline: none;
+  overflow: auto;
+  white-space: pre-wrap;    /* preserve line breaks */
+  word-wrap: break-word;    /* wrap long words */
+  background: transparent;  
+  border: none;             /* no default border */
+  border-radius: 0 0 10px 10px;
+}
+
+/* Show the placeholder text when contenteditable is empty */
+.note-content:empty::before {
+  content: attr(data-placeholder);
+  color: #999;
+  pointer-events: none;
+  display: block;
+}
+
+/* Caret (cursor) color inside contenteditable */
+.note-content:focus {
+  caret-color: #000;
 }
 
 /* ─── NOTE COLOR CLASSES ──────────────────────────────────────────────────────── */
-/* We’ll toggle these on the .sticky-note element */
 .color-yellow {
   background: #fff8dc; /* pastel yellow */
 }
@@ -112,7 +125,7 @@ body {
 }
 
 /* ─── WRITING MODE CLASSES ───────────────────────────────────────────────────── */
-/* We’ll toggle these on the .note-content element */
+/* These apply to the contenteditable div */
 .note-content.casual {
   text-align: center;
   font-size: 1.2rem;
@@ -123,36 +136,47 @@ body {
   text-align: left;
   font-size: 1rem;
   line-height: 1.4;
-  /* In detailed mode, you might want to allow typing bullet characters, checkboxes, etc.
-     For now, left‐alignment and a normal font size give a “structured” feel. */
 }
 
 /* ─── TOOL CLASSES ────────────────────────────────────────────────────────────── */
-/* These also go on .note-content */
+/* These also apply to the contenteditable div */
+
+/* Pencil: gray, italic text */
 .note-content.tool-pencil {
-  color: #555;           /* a softer gray “pencil” look */
-  font-style: italic;    /* a bit casual */
+  color: #555;
+  font-style: italic;
 }
 
+/* Pen: plain black text */
 .note-content.tool-pen {
-  color: #000;           /* classic black pen */
+  color: #000;
   font-style: normal;
 }
 
-.note-content.tool-highlighter {
-  /* A slight yellow highlight behind text */
-  background-color: rgba(255, 255, 0, 0.2);
-}
-
+/* Marker: bold black text */
 .note-content.tool-marker {
   color: #111;
-  font-weight: bold;     /* marker feels bolder */
+  font-weight: bold;
 }
 
-/* ─── UTILITY: Remove default textarea scrollbars when not needed ────────────── */
+/* Highlighter: we’ll use <mark> tags in the HTML, so no background here */
+/* The actual <mark> tags will get styled below */
+.note-content.tool-highlighter {
+  /* no solid background: the <mark> wrapper does that */
+}
+
+/* ─── STYLE FOR THE <mark> TAG ────────────────────────────────────────────────── */
+/* Whenever any text is wrapped in <mark>, give it a soft yellow highlight: */
+.note-content mark {
+  background-color: rgba(255, 255, 0, 0.5);
+  color: inherit; /* keep the existing text color */
+}
+
+/* ─── UTILITY: Scrollbar styling (for completeness) ───────────────────────────── */
 .note-content::-webkit-scrollbar {
   width: 6px;
 }
+
 .note-content::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.1);
   border-radius: 3px;

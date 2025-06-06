@@ -25,7 +25,7 @@
       <option value="marker">Marker</option>
     </select>
 
-    <!-- Color Picker (using a <select> of presets) -->
+    <!-- Color Picker -->
     <label for="color-select">Note Color:</label>
     <select id="color-select">
       <option value="yellow" selected>Yellow</option>
@@ -36,16 +36,21 @@
   </div>
   <!-- ──────────────────────────────────────────────────────────────────────────── -->
 
-  <!-- “Add Note” button (unchanged) -->
+  <!-- “Add Note” button -->
   <button id="add-note-btn">+ Add Note</button>
 
-  <!-- Hidden template (unchanged except for removing inline styles) -->
+  <!-- Hidden template for new notes -->
   <div id="note-template" class="sticky-note">
     <div class="note-handle">📝</div>
-    <textarea class="note-content" placeholder="Write something…"></textarea>
+    <!-- Instead of a <textarea>, we now have a contenteditable <div> -->
+    <div 
+      class="note-content" 
+      contenteditable="true" 
+      data-placeholder="Write something…"
+    ></div>
   </div>
 
-  <!-- Container for all notes -->
+  <!-- Container for all sticky notes -->
   <div id="note-container"></div>
 
   <script src="script.js"></script>
